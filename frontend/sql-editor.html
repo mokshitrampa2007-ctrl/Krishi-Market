@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Editor — Krishi Market · Supabase</title>
+    <meta name="description" content="Interactive SQL Editor for Krishi Market connected to Supabase PostgreSQL database.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Supabase JS SDK (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS
+        ============================================================ */
+        :root {
+            --bg-base:      #0d0f14;
+            --bg-surface:   #13161e;
+            --bg-panel:     #181c27;
+            --bg-elevated:  #1e2333;
+            --bg-hover:     #242840;
+
+            --border:       rgba(255,255,255,0.07);
+            --border-focus: rgba(99,179,101,0.5);
+
+            --green:        #63b365;
+            --green-glow:   rgba(99,179,101,0.15);
+            --green-dark:   #4a9450;
+            --blue:         #4f9cf9;
+            --orange:       #f5a623;
+            --red:          #e05252;
+            --purple:       #a78bfa;
+            --cyan:         #22d3ee;
+
+            --text-primary:   #e8edf5;
+            --text-secondary: #7a8399;
+            --text-muted:     #4a5168;
+
+            --radius:  8px;
+            --radius-lg: 14px;
+
+            --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+            --font-ui:   'Inter', system-ui, sans-serif;
+
+            --transition: 0.18s ease;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            font-family: var(--font-ui);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        ::selection { background: rgba(99,179,101,0.3); }
+
+        /* ============================================================
+           LAYOUT
+        ============================================================ */
+        .app {
+            display: grid;
+            grid-template-rows: 52px 1fr;
+            height: 100vh;
+        }
+
+        /* ---- TOPBAR ---- */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.3px;
+        }
+
+        .topbar-brand .leaf { font-size: 20px; }
+
+        .topbar-brand .badge {
+            background: linear-gradient(135deg, var(--green), #3d8b3f);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .topbar-center {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .db-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .db-indicator .dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--red);
+            flex-shrink: 0;
+            transition: background var(--transition);
+            box-shadow: 0 0 6px var(--red);
+        }
+
+        .db-indicator .dot.connected {
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .db-indicator .db-url {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-family: var(--font-code);
+        }
+
+        .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font-ui);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            color: #fff;
+            border-color: var(--green-dark);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #74c476, var(--green));
+            box-shadow: 0 0 20px var(--green-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border);
+        }
+        .btn-ghost:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .btn-danger {
+            background: rgba(224,82,82,0.1);
+            color: var(--red);
+            border-color: rgba(224,82,82,0.2);
+        }
+        .btn-danger:hover {
+            background: rgba(224,82,82,0.2);
+        }
+
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+        .kbd {
+            font-family: var(--font-code);
+            font-size: 10px;
+            background: rgba(255,255,255,0.08);
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        /* ---- MAIN WORKSPACE ---- */
+        .workspace {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            grid-template-rows: 1fr;
+            overflow: hidden;
+        }
+
+        /* ---- SIDEBAR ---- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 12px 14px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .sidebar-search {
+            margin-top: 8px;
+            position: relative;
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px 6px 30px;
+            font-size: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .sidebar-search input:focus { border-color: var(--border-focus); }
+        .sidebar-search input::placeholder { color: var(--text-muted); }
+
+        .sidebar-search .icon {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .sidebar-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+
+        .sidebar-body::-webkit-scrollbar { width: 4px; }
+        .sidebar-body::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-body::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 4px; }
+
+        .schema-section { margin-bottom: 4px; }
+
+        .schema-group-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            user-select: none;
+            transition: color var(--transition);
+        }
+        .schema-group-header:hover { color: var(--text-secondary); }
+        .schema-group-header .chevron { transition: transform var(--transition); font-size: 10px; }
+        .schema-group-header.open .chevron { transform: rotate(90deg); }
+
+        .table-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 24px;
+            cursor: pointer;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            border-radius: 0;
+        }
+
+        .table-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .table-item.active {
+            background: var(--green-glow);
+            color: var(--green);
+            border-right: 2px solid var(--green);
+        }
+
+        .table-item .table-icon { font-size: 13px; opacity: 0.7; }
+
+        .sidebar-empty {
+            padding: 20px 14px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* ---- EDITOR PANEL ---- */
+        .editor-panel {
+            display: grid;
+            grid-template-rows: 1fr auto 280px;
+            overflow: hidden;
+        }
+
+        /* Tabs */
+        .editor-tabs {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 12px;
+            overflow-x: auto;
+        }
+
+        .editor-tabs::-webkit-scrollbar { display: none; }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all var(--transition);
+        }
+
+        .tab:hover { color: var(--text-primary); }
+
+        .tab.active {
+            color: var(--green);
+            border-bottom-color: var(--green);
+        }
+
+        .tab .tab-close {
+            width: 16px; height: 16px;
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity var(--transition), background var(--transition);
+        }
+
+        .tab:hover .tab-close { opacity: 1; }
+        .tab .tab-close:hover { background: rgba(255,255,255,0.1); }
+
+        .tab-add {
+            margin-left: 4px;
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+
+        .tab-add:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+        /* Editor Container */
+        .editor-container {
+            position: relative;
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            overflow: hidden;
+            background: var(--bg-base);
+        }
+
+        .line-numbers {
+            padding: 16px 0;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            text-align: right;
+            user-select: none;
+            overflow: hidden;
+            font-family: var(--font-code);
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .line-numbers span {
+            display: block;
+            padding: 0 10px;
+        }
+
+        .sql-editor {
+            padding: 16px;
+            font-family: var(--font-code);
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            outline: none;
+            resize: none;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            caret-color: var(--green);
+            tab-size: 2;
+        }
+
+        .sql-editor::-webkit-scrollbar { width: 6px; height: 6px; }
+        .sql-editor::-webkit-scrollbar-track { background: transparent; }
+        .sql-editor::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 4px; }
+
+        /* Editor toolbar */
+        .editor-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 14px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .editor-toolbar-left { display: flex; align-items: center; gap: 8px; }
+        .editor-toolbar-right { display: flex; align-items: center; gap: 8px; }
+
+        .exec-time {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-family: var(--font-code);
+        }
+
+        .exec-time span { color: var(--green); font-weight: 600; }
+
+        /* ---- RESULTS PANEL ---- */
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .results-tabs {
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-panel);
+            gap: 4px;
+        }
+
+        .result-tab {
+            padding: 8px 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .result-tab:hover { color: var(--text-primary); }
+        .result-tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+        .result-tab .count-badge {
+            background: var(--green);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            margin-left: 4px;
+        }
+
+        .results-body {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .results-view {
+            display: none;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .results-view.active { display: block; }
+
+        .results-view::-webkit-scrollbar { width: 6px; height: 6px; }
+        .results-view::-webkit-scrollbar-track { background: transparent; }
+        .results-view::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 4px; }
+
+        /* Table results */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-code);
+            font-size: 12.5px;
+        }
+
+        .data-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg-panel);
+        }
+
+        .data-table th {
+            padding: 9px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: color var(--transition);
+        }
+
+        .data-table th:hover { color: var(--text-primary); }
+
+        .data-table td {
+            padding: 7px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .data-table tr:hover td {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .data-table td.null-val { color: var(--text-muted); font-style: italic; }
+        .data-table td.num-val { color: var(--blue); }
+        .data-table td.bool-val { color: var(--purple); }
+        .data-table td.str-val { color: var(--text-secondary); }
+
+        .row-number-col {
+            color: var(--text-muted) !important;
+            text-align: right;
+            min-width: 40px;
+            border-right: 1px solid var(--border) !important;
+        }
+
+        /* Empty / error states */
+        .state-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 20px;
+        }
+
+        .state-box .state-icon { font-size: 32px; }
+        .state-box .state-title { font-weight: 600; color: var(--text-secondary); font-size: 14px; }
+        .state-box .state-msg { text-align: center; max-width: 380px; line-height: 1.6; }
+        .state-box.error .state-icon { color: var(--red); }
+        .state-box.error .state-title { color: var(--red); }
+
+        /* Console / raw view */
+        .console-log {
+            padding: 14px 16px;
+            font-family: var(--font-code);
+            font-size: 12.5px;
+            line-height: 1.8;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .log-line { display: flex; gap: 10px; }
+        .log-line .log-ts { color: var(--text-muted); flex-shrink: 0; font-size: 11px; padding-top: 2px; }
+        .log-line .log-msg { color: var(--text-secondary); }
+        .log-line.success .log-msg { color: var(--green); }
+        .log-line.error .log-msg { color: var(--red); }
+        .log-line.warn .log-msg { color: var(--orange); }
+        .log-line.info .log-msg { color: var(--blue); }
+
+        /* Status bar */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3px 14px;
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-code);
+            flex-shrink: 0;
+        }
+
+        .status-bar-left, .status-bar-right { display: flex; align-items: center; gap: 14px; }
+        .status-item { display: flex; align-items: center; gap: 4px; }
+        .status-item .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block;
+            width: 14px; height: 14px;
+            border: 2px solid rgba(99,179,101,0.3);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 13px;
+            color: var(--text-primary);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: slideIn 0.2s ease;
+            min-width: 260px;
+        }
+
+        .toast.success { border-left: 3px solid var(--green); }
+        .toast.error   { border-left: 3px solid var(--red); }
+        .toast.info    { border-left: 3px solid var(--blue); }
+
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        /* Resizer */
+        .resizer {
+            width: 4px;
+            cursor: col-resize;
+            background: var(--border);
+            transition: background var(--transition);
+        }
+        .resizer:hover { background: var(--green); }
+
+        /* Scrollbar global */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--bg-elevated) transparent;
+        }
+
+        /* Mobile hide sidebar */
+        @media (max-width: 768px) {
+            .workspace { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <span class="leaf">🌾</span>
+            <span>Krishi Market</span>
+            <span class="badge">SQL Editor</span>
+        </div>
+
+        <div class="topbar-center">
+            <div class="db-indicator" id="dbIndicator">
+                <div class="dot" id="connDot"></div>
+                <span class="db-url" id="dbUrl">Connecting to Supabase…</span>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="btn btn-ghost" id="btnFormat" title="Format SQL">
+                ✦ Format
+            </button>
+            <button class="btn btn-ghost" id="btnClear" title="Clear editor">
+                🗑 Clear
+            </button>
+            <button class="btn btn-primary" id="btnRun" title="Run query (Ctrl+Enter)">
+                ▶ Run <span class="kbd">Ctrl+↵</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== WORKSPACE ===== -->
+    <div class="workspace">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Schema Explorer</div>
+                <div class="sidebar-search">
+                    <span class="icon">🔍</span>
+                    <input type="text" id="schemaSearch" placeholder="Search tables…">
+                </div>
+            </div>
+            <div class="sidebar-body" id="schemaSidebar">
+                <div class="sidebar-empty">
+                    <div style="font-size:24px;margin-bottom:8px">🗄️</div>
+                    Connecting to database…
+                </div>
+            </div>
+        </aside>
+
+        <!-- EDITOR + RESULTS -->
+        <div class="editor-panel">
+
+            <!-- Query tabs -->
+            <div style="display:flex;flex-direction:column;overflow:hidden;flex:1">
+                <div class="editor-tabs" id="editorTabs">
+                    <div class="tab active" data-tab="0">
+                        <span>📝</span> Query 1
+                        <span class="tab-close" onclick="closeTab(0)">✕</span>
+                    </div>
+                    <div class="tab-add" id="btnAddTab" title="New tab">+</div>
+                </div>
+
+                <!-- Editor -->
+                <div class="editor-container">
+                    <div class="line-numbers" id="lineNumbers">
+                        <span>1</span>
+                    </div>
+                    <textarea
+                        class="sql-editor"
+                        id="sqlEditor"
+                        spellcheck="false"
+                        autocomplete="off"
+                        placeholder="-- Write your SQL query here…
+-- Examples:
+SELECT * FROM products LIMIT 10;
+SELECT COUNT(*) FROM users;
+INSERT INTO products (name, price) VALUES ('Rice', 50);"
+                    ></textarea>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="editor-toolbar">
+                    <div class="editor-toolbar-left">
+                        <span class="exec-time" id="execTime">Ready</span>
+                    </div>
+                    <div class="editor-toolbar-right">
+                        <span style="font-size:11px;color:var(--text-muted)" id="cursorPos">Ln 1, Col 1</span>
+                        <span style="font-size:11px;color:var(--text-muted)">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <div class="results-tabs">
+                    <div class="result-tab active" data-result="table" onclick="switchResultTab('table',this)">
+                        📊 Data <span class="count-badge" id="rowCountBadge" style="display:none">0</span>
+                    </div>
+                    <div class="result-tab" data-result="console" onclick="switchResultTab('console',this)">
+                        🖥️ Console
+                    </div>
+                    <div class="result-tab" data-result="json" onclick="switchResultTab('json',this)">
+                        { } JSON
+                    </div>
+                    <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+                        <button class="btn btn-ghost" id="btnExportCsv" style="padding:4px 10px;font-size:11px" onclick="exportCSV()">
+                            ⬇ CSV
+                        </button>
+                        <button class="btn btn-ghost" id="btnExportJson" style="padding:4px 10px;font-size:11px" onclick="exportJSON()">
+                            ⬇ JSON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-body">
+                    <!-- Table view -->
+                    <div class="results-view active" id="view-table">
+                        <div class="state-box" id="tableEmpty">
+                            <div class="state-icon">💡</div>
+                            <div class="state-title">Run a query to see results</div>
+                            <div class="state-msg">Press <strong>Ctrl+Enter</strong> or click the <strong>Run</strong> button to execute your SQL and view data here.</div>
+                        </div>
+                        <table class="data-table" id="dataTable" style="display:none">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Console view -->
+                    <div class="results-view" id="view-console">
+                        <div class="console-log" id="consoleLog">
+                            <div class="log-line info">
+                                <span class="log-ts">--:--:--</span>
+                                <span class="log-msg">SQL Editor initialized. Connected to Supabase.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JSON view -->
+                    <div class="results-view" id="view-json">
+                        <div class="state-box" id="jsonEmpty">
+                            <div class="state-icon">{ }</div>
+                            <div class="state-title">No data yet</div>
+                            <div class="state-msg">Run a query to see the raw JSON response here.</div>
+                        </div>
+                        <pre id="jsonView" style="display:none;padding:14px;font-family:var(--font-code);font-size:12.5px;color:var(--text-secondary);overflow:auto;height:100%"></pre>
+                    </div>
+                </div>
+
+                <!-- Status bar -->
+                <div class="status-bar">
+                    <div class="status-bar-left">
+                        <div class="status-item">
+                            <div class="dot" id="statusDot" style="background:var(--text-muted)"></div>
+                            <span id="statusText">Idle</span>
+                        </div>
+                    </div>
+                    <div class="status-bar-right">
+                        <span id="rowCount">0 rows</span>
+                        <span id="queryCount">0 queries run</span>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /editor-panel -->
+    </div><!-- /workspace -->
+</div><!-- /app -->
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ============================================================
+// CONFIG — Supabase credentials
+// ============================================================
+const SUPABASE_URL = 'https://snzipcmxdbvsdwciuqjj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_CzJG1LXlEnwr6L5_C6iFTw_YxrKRRq-';
+
+// ============================================================
+// SUPABASE CLIENT INIT
+// ============================================================
+let supabase;
+try {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false }
+    });
+} catch (e) {
+    showToast('❌ Failed to init Supabase client: ' + e.message, 'error');
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let queryResults = null;
+let queryCount   = 0;
+let tabs         = [{ id: 0, name: 'Query 1', sql: '' }];
+let activeTab    = 0;
+let tabCounter   = 1;
+
+// ============================================================
+// CONNECTION CHECK
+// ============================================================
+async function checkConnection() {
+    try {
+        const { error } = await supabase.auth.getSession();
+        const dot = document.getElementById('connDot');
+        const urlEl = document.getElementById('dbUrl');
+        dot.classList.add('connected');
+        urlEl.textContent = SUPABASE_URL;
+        logConsole('✅ Connected to Supabase: ' + SUPABASE_URL, 'success');
+        fetchSchema();
+    } catch (e) {
+        logConsole('❌ Connection error: ' + e.message, 'error');
+        showToast('❌ Connection failed: ' + e.message, 'error');
+    }
+}
+
+// ============================================================
+// SCHEMA EXPLORER
+// ============================================================
+async function fetchSchema() {
+    const sidebar = document.getElementById('schemaSidebar');
+    sidebar.innerHTML = '<div class="sidebar-empty"><div class="spinner"></div><div style="margin-top:10px">Loading schema…</div></div>';
+
+    try {
+        // Try to list tables via information_schema
+        const { data, error } = await supabase
+            .rpc('get_tables');   // Will fail gracefully if not available
+
+        if (error || !data) {
+            // Fallback: use known Krishi Market table names
+            const knownTables = [
+                'users', 'products', 'orders', 'order_items',
+                'carts', 'cart_items', 'reviews', 'wishlists',
+                'notifications', 'payments', 'categories'
+            ];
+            renderSchemaSidebar(knownTables, sidebar);
+            return;
+        }
+        renderSchemaSidebar(data.map(r => r.table_name), sidebar);
+    } catch (e) {
+        // Fallback schema list
+        const fallback = ['users','products','orders','carts','reviews','payments'];
+        renderSchemaSidebar(fallback, sidebar);
+    }
+}
+
+function renderSchemaSidebar(tables, container) {
+    if (!tables || tables.length === 0) {
+        container.innerHTML = '<div class="sidebar-empty">No tables found. Create your first table in Supabase.</div>';
+        return;
+    }
+
+    let html = `
+        <div class="schema-section">
+            <div class="schema-group-header open" onclick="toggleGroup(this)">
+                <span class="chevron">▶</span>
+                <span>🗄️ Tables (${tables.length})</span>
+            </div>
+            <div class="schema-tables">
+    `;
+
+    tables.forEach(name => {
+        html += `
+            <div class="table-item" onclick="insertTableQuery('${name}', this)">
+                <span class="table-icon">▦</span>
+                ${name}
+            </div>
+        `;
+    });
+
+    html += `</div></div>`;
+    container.innerHTML = html;
+}
+
+function toggleGroup(header) {
+    header.classList.toggle('open');
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'none' ? '' : 'none';
+}
+
+function insertTableQuery(tableName, el) {
+    document.querySelectorAll('.table-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    const editor = document.getElementById('sqlEditor');
+    editor.value = `SELECT *\nFROM ${tableName}\nLIMIT 100;`;
+    updateLineNumbers();
+    editor.focus();
+}
+
+// Schema search
+document.getElementById('schemaSearch').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.table-item').forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+});
+
+// ============================================================
+// EDITOR — LINE NUMBERS & CURSOR
+// ============================================================
+const sqlEditor = document.getElementById('sqlEditor');
+const lineNumbers = document.getElementById('lineNumbers');
+
+function updateLineNumbers() {
+    const lines = sqlEditor.value.split('\n').length;
+    lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => `<span>${i + 1}</span>`).join('');
+}
+
+function updateCursor() {
+    const val = sqlEditor.value.substring(0, sqlEditor.selectionStart);
+    const lines = val.split('\n');
+    document.getElementById('cursorPos').textContent =
+        `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`;
+}
+
+sqlEditor.addEventListener('input', () => {
+    updateLineNumbers();
+    tabs[activeTab].sql = sqlEditor.value;
+});
+
+sqlEditor.addEventListener('keyup', updateCursor);
+sqlEditor.addEventListener('click', updateCursor);
+
+sqlEditor.addEventListener('scroll', () => {
+    lineNumbers.scrollTop = sqlEditor.scrollTop;
+});
+
+// Tab key insert spaces
+sqlEditor.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = sqlEditor.selectionStart;
+        const end   = sqlEditor.selectionEnd;
+        sqlEditor.value = sqlEditor.value.substring(0, start) + '  ' + sqlEditor.value.substring(end);
+        sqlEditor.selectionStart = sqlEditor.selectionEnd = start + 2;
+        updateLineNumbers();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runQuery();
+    }
+});
+
+// ============================================================
+// QUERY EXECUTION
+// ============================================================
+async function runQuery() {
+    const raw = sqlEditor.value.trim();
+    if (!raw) { showToast('⚠️ Please write a SQL query first', 'info'); return; }
+    if (!supabase) { showToast('❌ Supabase not connected', 'error'); return; }
+
+    const btnRun = document.getElementById('btnRun');
+    const execTime = document.getElementById('execTime');
+
+    btnRun.disabled = true;
+    btnRun.innerHTML = '<span class="spinner"></span> Running…';
+    setStatus('running', 'Executing query…', 'var(--orange)');
+
+    const startTime = performance.now();
+    const ts = new Date().toLocaleTimeString();
+
+    try {
+        logConsole(`▶ [${ts}] ${raw.substring(0, 80)}${raw.length > 80 ? '…' : ''}`, 'info');
+
+        const result = await executeSQL(raw);
+        const elapsed = Math.round(performance.now() - startTime);
+
+        queryCount++;
+        document.getElementById('queryCount').textContent = `${queryCount} quer${queryCount === 1 ? 'y' : 'ies'} run`;
+
+        if (result.error) {
+            handleQueryError(result.error, elapsed, ts);
+        } else {
+            handleQuerySuccess(result.data, elapsed, ts);
+        }
+
+    } catch (e) {
+        const elapsed = Math.round(performance.now() - startTime);
+        handleQueryError(e, elapsed, ts);
+    } finally {
+        btnRun.disabled = false;
+        btnRun.innerHTML = '▶ Run <span class="kbd">Ctrl+↵</span>';
+    }
+}
+
+async function executeSQL(sql) {
+    // Parse the query type to choose the right Supabase API call
+    const upper = sql.trim().toUpperCase();
+
+    if (upper.startsWith('SELECT')) {
+        return await executeSelect(sql);
+    } else if (upper.startsWith('INSERT')) {
+        return await executeInsert(sql);
+    } else if (upper.startsWith('UPDATE')) {
+        return await executeUpdate(sql);
+    } else if (upper.startsWith('DELETE')) {
+        return await executeDelete(sql);
+    } else {
+        return await executeRaw(sql);
+    }
+}
+
+async function executeSelect(sql) {
+    // Extract table name and build the Supabase query
+    const tableMatch = sql.match(/FROM\s+(["`]?)(\w+)\1/i);
+    if (!tableMatch) return { data: null, error: { message: 'Could not parse table name from SELECT' } };
+
+    const tableName = tableMatch[2];
+
+    // Extract LIMIT
+    const limitMatch = sql.match(/LIMIT\s+(\d+)/i);
+    const limit = limitMatch ? parseInt(limitMatch[1]) : 1000;
+
+    // Extract WHERE conditions (basic)
+    const whereMatch = sql.match(/WHERE\s+(.+?)(?:\s+ORDER|\s+LIMIT|\s+GROUP|;|$)/i);
+    let query = supabase.from(tableName).select('*');
+
+    if (whereMatch) {
+        // Very basic eq filter detection
+        const cond = whereMatch[1].trim();
+        const eqMatch = cond.match(/^(\w+)\s*=\s*'?([^']+)'?$/);
+        if (eqMatch) query = query.eq(eqMatch[1], eqMatch[2]);
+    }
+
+    // Extract ORDER BY
+    const orderMatch = sql.match(/ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?/i);
+    if (orderMatch) {
+        query = query.order(orderMatch[1], { ascending: (orderMatch[2] || 'ASC').toUpperCase() === 'ASC' });
+    }
+
+    query = query.limit(limit);
+    return await query;
+}
+
+async function executeInsert(sql) {
+    const tableMatch = sql.match(/INTO\s+(["`]?)(\w+)\1\s*\(([^)]+)\)\s*VALUES\s*\(([^)]+)\)/i);
+    if (!tableMatch) return { data: null, error: { message: 'Could not parse INSERT statement' } };
+
+    const tableName = tableMatch[2];
+    const cols = tableMatch[3].split(',').map(c => c.trim().replace(/["`]/g, ''));
+    const vals = tableMatch[4].split(',').map(v => {
+        v = v.trim();
+        if (v.startsWith("'") && v.endsWith("'")) return v.slice(1, -1);
+        if (v === 'NULL' || v === 'null') return null;
+        if (!isNaN(v)) return Number(v);
+        return v;
+    });
+
+    const row = Object.fromEntries(cols.map((c, i) => [c, vals[i]]));
+    return await supabase.from(tableName).insert(row).select();
+}
+
+async function executeUpdate(sql) {
+    const tableMatch = sql.match(/UPDATE\s+(["`]?)(\w+)\1\s+SET\s+(.+?)\s+WHERE\s+(.+?)(?:;|$)/i);
+    if (!tableMatch) return { data: null, error: { message: 'Could not parse UPDATE statement. Ensure you include a WHERE clause.' } };
+
+    const tableName = tableMatch[2];
+    const setClause = tableMatch[3];
+    const whereClause = tableMatch[4].trim();
+
+    // Parse SET clause
+    const updates = {};
+    setClause.split(',').forEach(part => {
+        const [col, val] = part.split('=').map(s => s.trim());
+        const cleanCol = col.replace(/["`]/g, '');
+        let cleanVal = val ? val.replace(/["`]/g, '') : val;
+        if (cleanVal && cleanVal.startsWith("'") && cleanVal.endsWith("'")) cleanVal = cleanVal.slice(1,-1);
+        else if (cleanVal && !isNaN(cleanVal)) cleanVal = Number(cleanVal);
+        updates[cleanCol] = cleanVal;
+    });
+
+    // Parse WHERE
+    const eqMatch = whereClause.match(/^(\w+)\s*=\s*'?([^']+)'?$/);
+    if (!eqMatch) return { data: null, error: { message: 'Only simple WHERE col = val conditions supported' } };
+
+    return await supabase.from(tableName).update(updates).eq(eqMatch[1], eqMatch[2]).select();
+}
+
+async function executeDelete(sql) {
+    const tableMatch = sql.match(/FROM\s+(["`]?)(\w+)\1\s+WHERE\s+(.+?)(?:;|$)/i);
+    if (!tableMatch) return { data: null, error: { message: 'DELETE requires a WHERE clause for safety' } };
+
+    const tableName = tableMatch[2];
+    const whereClause = tableMatch[3].trim();
+
+    const eqMatch = whereClause.match(/^(\w+)\s*=\s*'?([^']+)'?$/);
+    if (!eqMatch) return { data: null, error: { message: 'Only simple WHERE col = val conditions supported' } };
+
+    return await supabase.from(tableName).delete().eq(eqMatch[1], eqMatch[2]).select();
+}
+
+async function executeRaw(sql) {
+    // For CREATE TABLE, DROP, etc. — attempt via RPC
+    try {
+        const { data, error } = await supabase.rpc('exec_sql', { query: sql });
+        if (error) return { data: null, error };
+        return { data: data || [], error: null };
+    } catch (e) {
+        return { data: null, error: { message: 'This SQL type requires direct database access. Use SELECT, INSERT, UPDATE, or DELETE.' } };
+    }
+}
+
+function handleQuerySuccess(data, elapsed, ts) {
+    queryResults = data || [];
+    const count = Array.isArray(data) ? data.length : (data ? 1 : 0);
+
+    logConsole(`✅ [${ts}] Query completed in ${elapsed}ms — ${count} row${count !== 1 ? 's' : ''} returned`, 'success');
+    setStatus('success', `${count} rows in ${elapsed}ms`, 'var(--green)');
+
+    document.getElementById('execTime').innerHTML = `Returned <span>${count} row${count !== 1 ? 's' : ''}</span> in <span>${elapsed}ms</span>`;
+    document.getElementById('rowCount').textContent = `${count} rows`;
+
+    renderTable(data || []);
+    renderJSON(data || []);
+
+    const badge = document.getElementById('rowCountBadge');
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'inline-block' : 'none';
+
+    showToast(`✅ ${count} row${count !== 1 ? 's' : ''} returned in ${elapsed}ms`, 'success');
+}
+
+function handleQueryError(error, elapsed, ts) {
+    const msg = error.message || error.toString();
+    logConsole(`❌ [${ts}] Error after ${elapsed}ms: ${msg}`, 'error');
+    setStatus('error', 'Query failed', 'var(--red)');
+    document.getElementById('execTime').innerHTML = `<span style="color:var(--red)">Error: ${msg.substring(0, 60)}</span>`;
+
+    // Show error in table view
+    document.getElementById('tableEmpty').style.display = '';
+    document.getElementById('dataTable').style.display = 'none';
+    document.getElementById('tableEmpty').innerHTML = `
+        <div class="state-icon" style="color:var(--red)">⚠️</div>
+        <div class="state-title" style="color:var(--red)">Query Error</div>
+        <div class="state-msg" style="color:var(--text-secondary);font-family:var(--font-code);font-size:12px;background:rgba(224,82,82,0.08);padding:10px 14px;border-radius:8px;border:1px solid rgba(224,82,82,0.2);">${msg}</div>
+    `;
+
+    document.getElementById('jsonEmpty').style.display = '';
+    document.getElementById('jsonView').style.display = 'none';
+    document.getElementById('jsonEmpty').innerHTML = `
+        <div class="state-icon" style="color:var(--red)">⚠️</div>
+        <div class="state-title" style="color:var(--red)">Query Error</div>
+        <div class="state-msg">${msg}</div>
+    `;
+
+    showToast('❌ ' + msg.substring(0, 80), 'error');
+}
+
+// ============================================================
+// TABLE RENDERING
+// ============================================================
+function renderTable(data) {
+    const empty  = document.getElementById('tableEmpty');
+    const table  = document.getElementById('dataTable');
+    const thead  = document.getElementById('tableHead');
+    const tbody  = document.getElementById('tableBody');
+
+    if (!data || data.length === 0) {
+        empty.innerHTML = `
+            <div class="state-icon">✅</div>
+            <div class="state-title">Query executed successfully</div>
+            <div class="state-msg">The query returned 0 rows.</div>
+        `;
+        empty.style.display = '';
+        table.style.display = 'none';
+        return;
+    }
+
+    const cols = Object.keys(data[0]);
+
+    thead.innerHTML = `<tr>
+        <th class="row-number-col">#</th>
+        ${cols.map(c => `<th onclick="sortBy('${c}', this)">${c} <span style="opacity:0.4">↕</span></th>`).join('')}
+    </tr>`;
+
+    tbody.innerHTML = data.map((row, i) => `
+        <tr>
+            <td class="row-number-col">${i + 1}</td>
+            ${cols.map(c => {
+                const v = row[c];
+                if (v === null || v === undefined) return `<td class="null-val">NULL</td>`;
+                if (typeof v === 'number') return `<td class="num-val">${v}</td>`;
+                if (typeof v === 'boolean') return `<td class="bool-val">${v}</td>`;
+                const display = String(v);
+                return `<td class="str-val" title="${display.replace(/"/g,'&quot;')}">${display.substring(0,200)}</td>`;
+            }).join('')}
+        </tr>
+    `).join('');
+
+    empty.style.display = 'none';
+    table.style.display = 'table';
+}
+
+// Sort columns
+let sortDir = {};
+function sortBy(col, th) {
+    if (!queryResults || !queryResults.length) return;
+    sortDir[col] = sortDir[col] === 'asc' ? 'desc' : 'asc';
+    const dir = sortDir[col];
+    queryResults = [...queryResults].sort((a, b) => {
+        if (a[col] === null) return 1;
+        if (b[col] === null) return -1;
+        return dir === 'asc'
+            ? (a[col] > b[col] ? 1 : -1)
+            : (a[col] < b[col] ? 1 : -1);
+    });
+    renderTable(queryResults);
+    th.innerHTML = `${col} <span style="opacity:0.8">${dir === 'asc' ? '↑' : '↓'}</span>`;
+}
+
+// ============================================================
+// JSON RENDERING
+// ============================================================
+function renderJSON(data) {
+    const empty   = document.getElementById('jsonEmpty');
+    const jsonPre = document.getElementById('jsonView');
+    jsonPre.textContent = JSON.stringify(data, null, 2);
+    empty.style.display = 'none';
+    jsonPre.style.display = 'block';
+}
+
+// ============================================================
+// EXPORT
+// ============================================================
+function exportCSV() {
+    if (!queryResults || !queryResults.length) { showToast('No data to export', 'info'); return; }
+    const cols = Object.keys(queryResults[0]);
+    const csv  = [cols.join(','), ...queryResults.map(r => cols.map(c => {
+        const v = r[c] === null ? '' : String(r[c]);
+        return v.includes(',') || v.includes('"') ? `"${v.replace(/"/g,'""')}"` : v;
+    }).join(','))].join('\n');
+    downloadFile('krishi-query.csv', csv, 'text/csv');
+}
+
+function exportJSON() {
+    if (!queryResults) { showToast('No data to export', 'info'); return; }
+    downloadFile('krishi-query.json', JSON.stringify(queryResults, null, 2), 'application/json');
+}
+
+function downloadFile(name, content, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name;
+    a.click();
+    showToast(`✅ Exported ${name}`, 'success');
+}
+
+// ============================================================
+// TABS
+// ============================================================
+document.getElementById('btnAddTab').addEventListener('click', () => {
+    tabCounter++;
+    const id = tabCounter;
+    tabs.push({ id, name: `Query ${id}`, sql: '' });
+
+    const tabEl = document.createElement('div');
+    tabEl.className = 'tab';
+    tabEl.dataset.tab = tabs.length - 1;
+    tabEl.innerHTML = `<span>📝</span> Query ${id} <span class="tab-close" onclick="closeTab(${tabs.length-1})">✕</span>`;
+    tabEl.addEventListener('click', () => switchTab(tabs.length - 1, tabEl));
+
+    const addBtn = document.getElementById('btnAddTab');
+    document.getElementById('editorTabs').insertBefore(tabEl, addBtn);
+    switchTab(tabs.length - 1, tabEl);
+});
+
+function switchTab(idx, el) {
+    tabs[activeTab].sql = sqlEditor.value;
+    activeTab = idx;
+    sqlEditor.value = tabs[idx].sql;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    updateLineNumbers();
+}
+
+function closeTab(idx) {
+    if (tabs.length === 1) return;
+    tabs.splice(idx, 1);
+    location.reload(); // Simple reload for now
+}
+
+// ============================================================
+// FORMAT SQL
+// ============================================================
+document.getElementById('btnFormat').addEventListener('click', () => {
+    let sql = sqlEditor.value;
+    const keywords = ['SELECT','FROM','WHERE','AND','OR','ORDER BY','GROUP BY','HAVING','LIMIT','OFFSET','JOIN','INNER JOIN','LEFT JOIN','RIGHT JOIN','ON','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','CREATE TABLE','DROP TABLE','ALTER TABLE'];
+    keywords.forEach(k => {
+        const re = new RegExp(`\\b${k}\\b`, 'gi');
+        sql = sql.replace(re, k);
+    });
+    sql = sql.replace(/\s*,\s*/g, ',\n       ')
+             .replace(/SELECT\s+/g, 'SELECT\n  ')
+             .replace(/\bFROM\b/g, '\nFROM')
+             .replace(/\bWHERE\b/g, '\nWHERE')
+             .replace(/\bAND\b/g, '\n  AND')
+             .replace(/\bOR\b/g, '\n  OR')
+             .replace(/\bORDER BY\b/g, '\nORDER BY')
+             .replace(/\bLIMIT\b/g, '\nLIMIT')
+             .replace(/\bGROUP BY\b/g, '\nGROUP BY');
+    sqlEditor.value = sql.trim();
+    tabs[activeTab].sql = sql.trim();
+    updateLineNumbers();
+    showToast('✦ SQL formatted', 'info');
+});
+
+// ============================================================
+// CLEAR
+// ============================================================
+document.getElementById('btnClear').addEventListener('click', () => {
+    sqlEditor.value = '';
+    tabs[activeTab].sql = '';
+    updateLineNumbers();
+    queryResults = null;
+    document.getElementById('tableEmpty').style.display = '';
+    document.getElementById('tableEmpty').innerHTML = `
+        <div class="state-icon">💡</div>
+        <div class="state-title">Run a query to see results</div>
+        <div class="state-msg">Press <strong>Ctrl+Enter</strong> or click <strong>Run</strong> to execute SQL.</div>
+    `;
+    document.getElementById('dataTable').style.display = 'none';
+    document.getElementById('jsonEmpty').style.display = '';
+    document.getElementById('jsonView').style.display = 'none';
+    document.getElementById('execTime').textContent = 'Ready';
+    document.getElementById('rowCount').textContent = '0 rows';
+    document.getElementById('rowCountBadge').style.display = 'none';
+});
+
+// ============================================================
+// RUN BUTTON
+// ============================================================
+document.getElementById('btnRun').addEventListener('click', runQuery);
+
+// ============================================================
+// RESULT TABS
+// ============================================================
+function switchResultTab(name, el) {
+    document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.results-view').forEach(v => v.classList.remove('active'));
+    document.getElementById(`view-${name}`).classList.add('active');
+}
+
+// ============================================================
+// CONSOLE LOGGER
+// ============================================================
+function logConsole(msg, type = 'info') {
+    const log = document.getElementById('consoleLog');
+    const ts  = new Date().toLocaleTimeString();
+    const line = document.createElement('div');
+    line.className = `log-line ${type}`;
+    line.innerHTML = `<span class="log-ts">${ts}</span><span class="log-msg">${escapeHtml(msg)}</span>`;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+}
+
+function escapeHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================
+// STATUS BAR
+// ============================================================
+function setStatus(state, text, color) {
+    document.getElementById('statusDot').style.background = color;
+    document.getElementById('statusText').textContent = text;
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = msg;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        toast.style.transition = '0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// ============================================================
+// QUICK SNIPPET SELECTOR (double-click)
+// ============================================================
+const snippets = [
+    '-- List all tables in the database\nSELECT table_name FROM information_schema.tables WHERE table_schema = \'public\' ORDER BY table_name;',
+    '-- Count rows in each table\nSELECT relname AS table_name, n_live_tup AS row_count FROM pg_stat_user_tables ORDER BY n_live_tup DESC;',
+    '-- View all products\nSELECT * FROM products ORDER BY created_at DESC LIMIT 50;',
+    '-- View recent orders\nSELECT * FROM orders ORDER BY created_at DESC LIMIT 20;',
+    '-- Count users by role\nSELECT role, COUNT(*) as count FROM users GROUP BY role;',
+];
+
+// ============================================================
+// INIT
+// ============================================================
+updateLineNumbers();
+checkConnection();
+
+// Load example query to get started
+sqlEditor.value = `-- 🌾 Krishi Market SQL Editor
+-- Connected to Supabase PostgreSQL
+-- Press Ctrl+Enter to run a query
+
+SELECT * FROM products LIMIT 10;`;
+tabs[0].sql = sqlEditor.value;
+updateLineNumbers();
+</script>
+
+</body>
+</html>

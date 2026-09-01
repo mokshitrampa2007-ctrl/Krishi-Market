@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "krishi-market",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://krishi-market-backend.onrender.com/api/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://krishi-market-backend.onrender.com/uploads/$1"
+    },
+    {
+      "source": "/products",
+      "destination": "/frontend/products/products.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/frontend/customer/cart.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/frontend/$1"
+    }
+  ]
+}

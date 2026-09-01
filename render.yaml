@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: krishi-market-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: HOST
+        value: 0.0.0.0
+
+      # ── Supabase ──────────────────────────────────────────────
+      # Paste your Supabase Project URL (Settings → API → Project URL)
+      - key: SUPABASE_URL
+        sync: false
+      # Paste your service_role key (Settings → API → service_role) — KEEP SECRET
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+
+      # ── Auth ──────────────────────────────────────────────────
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 30d
+
+      # ── CORS ──────────────────────────────────────────────────
+      # Replace with your real Vercel URL once deployed, e.g.
+      # https://krishi-market.vercel.app
+      # For now wildcard is fine; tighten after Vercel URL is known.
+      - key: CORS_ORIGIN
+        value: "*"

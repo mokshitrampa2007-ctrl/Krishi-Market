@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="My Profile - Krishi Market">
+
+    <title>My Profile | Krishi Market</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Profile CSS -->
+
+    <link rel="stylesheet"
+          href="myprofile.css">
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand-section">
+
+            <div class="brand-logo">
+                🌱
+            </div>
+
+            <h2>
+                Krishi Market
+            </h2>
+
+            <p>
+                Customer Panel
+            </p>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <!-- Dashboard -->
+
+            <a href="customer.html"
+               class="nav-item">
+
+                <i class="fas fa-home"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- Browse Products -->
+
+            <a href="products.html"
+               class="nav-item">
+
+                <i class="fas fa-store"></i>
+
+                <span>
+                    Browse Products
+                </span>
+
+            </a>
+
+
+            <!-- Cart -->
+
+            <a href="cart.html"
+               class="nav-item">
+
+                <i class="fas fa-shopping-cart"></i>
+
+                <span>
+                    My Cart
+                </span>
+
+                <span class="nav-badge"
+                      id="cartBadge">
+                    0
+                </span>
+
+            </a>
+
+
+            <!-- Orders -->
+
+            <a href="myorders.html"
+               class="nav-item">
+
+                <i class="fas fa-box"></i>
+
+                <span>
+                    My Orders
+                </span>
+
+            </a>
+
+
+            <!-- Wishlist -->
+
+            <a href="wishlist.html"
+               class="nav-item">
+
+                <i class="fas fa-heart"></i>
+
+                <span>
+                    Wishlist
+                </span>
+
+                <span class="nav-badge"
+                      id="wishlistBadge">
+                    0
+                </span>
+
+            </a>
+
+
+            <!-- Profile -->
+
+            <a href="myprofile.html"
+               class="nav-item active">
+
+                <i class="fas fa-user-circle"></i>
+
+                <span>
+                    My Profile
+                </span>
+
+            </a>
+
+
+            <!-- Logout -->
+
+            <a href="logout.html"
+               class="nav-item logout">
+
+                <i class="fas fa-sign-out-alt"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+
+        <header class="page-header">
+
+
+            <div class="header-left">
+
+                <h1>
+                    My Profile
+                </h1>
+
+                <p>
+                    Manage your personal information and account.
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+
+                <!-- Cart -->
+
+                <a href="cart.html"
+                   class="header-cart">
+
+                    <i class="fas fa-shopping-cart"></i>
+
+                    <span id="headerCartCount">
+                        0
+                    </span>
+
+                </a>
+
+
+                <!-- User -->
+
+                <div class="header-user">
+
+                    <div class="user-avatar">
+
+                        <i class="fas fa-user"></i>
+
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong id="headerUserName">
+                            Customer
+                        </strong>
+
+                        <span>
+                            Customer Account
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PROFILE HERO
+        ====================================================== -->
+
+        <section class="profile-hero">
+
+
+            <div class="profile-avatar-section">
+
+
+                <div class="large-profile-avatar"
+                     id="profileAvatar">
+
+                    <i class="fas fa-user"></i>
+
+                </div>
+
+
+                <button class="change-photo-btn"
+                        onclick="changeProfilePhoto()">
+
+                    <i class="fas fa-camera"></i>
+
+                    Change Photo
+
+                </button>
+
+
+            </div>
+
+
+            <div class="profile-intro">
+
+                <span class="profile-label">
+                    CUSTOMER ACCOUNT
+                </span>
+
+                <h2 id="profileName">
+                    Customer
+                </h2>
+
+                <p id="profileEmail">
+                    customer@example.com
+                </p>
+
+                <div class="profile-status">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    Active Account
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-member">
+
+                <i class="fas fa-calendar-alt"></i>
+
+                <span>
+                    Member Since
+                </span>
+
+                <strong>
+                    2026
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROFILE CONTENT
+        ====================================================== -->
+
+        <div class="profile-layout">
+
+
+            <!-- =================================================
+                 LEFT COLUMN
+            ================================================== -->
+
+            <div class="profile-main">
+
+
+                <!-- =============================================
+                     PERSONAL INFORMATION
+                ============================================== -->
+
+                <section class="profile-card">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Personal Information
+                            </h2>
+
+                            <p>
+                                Update your basic personal details.
+                            </p>
+
+                        </div>
+
+                        <i class="fas fa-user-edit"></i>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+
+                        <div class="form-grid">
+
+
+                            <!-- First Name -->
+
+                            <div class="form-group">
+
+                                <label for="firstName">
+                                    First Name
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-user"></i>
+
+                                    <input
+                                        type="text"
+                                        id="firstName"
+                                        name="firstName"
+                                        placeholder="Enter first name"
+                                        value="Customer">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Last Name -->
+
+                            <div class="form-group">
+
+                                <label for="lastName">
+                                    Last Name
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-user"></i>
+
+                                    <input
+                                        type="text"
+                                        id="lastName"
+                                        name="lastName"
+                                        placeholder="Enter last name"
+                                        value="User">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Email -->
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-envelope"></i>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="Enter email address"
+                                        value="customer@example.com">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Phone -->
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-phone"></i>
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        name="phone"
+                                        placeholder="Enter phone number"
+                                        value="">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Date of Birth -->
+
+                            <div class="form-group">
+
+                                <label for="dob">
+                                    Date of Birth
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-calendar"></i>
+
+                                    <input
+                                        type="date"
+                                        id="dob"
+                                        name="dob">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Gender -->
+
+                            <div class="form-group">
+
+                                <label for="gender">
+                                    Gender
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-venus-mars"></i>
+
+                                    <select
+                                        id="gender"
+                                        name="gender">
+
+                                        <option value="">
+                                            Select Gender
+                                        </option>
+
+                                        <option value="male">
+                                            Male
+                                        </option>
+
+                                        <option value="female">
+                                            Female
+                                        </option>
+
+                                        <option value="other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- SAVE -->
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fas fa-save"></i>
+
+                                Save Changes
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                onclick="resetProfileForm()">
+
+                                Cancel
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- =============================================
+                     ADDRESS
+                ============================================== -->
+
+                <section class="profile-card">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Delivery Address
+                            </h2>
+
+                            <p>
+                                Manage your default delivery address.
+                            </p>
+
+                        </div>
+
+                        <i class="fas fa-map-marker-alt"></i>
+
+                    </div>
+
+
+                    <form id="addressForm">
+
+
+                        <div class="form-grid">
+
+
+                            <!-- Address -->
+
+                            <div class="form-group full-width">
+
+                                <label for="address">
+                                    Address
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-home"></i>
+
+                                    <textarea
+                                        id="address"
+                                        name="address"
+                                        rows="3"
+                                        placeholder="Enter your complete address"></textarea>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- City -->
+
+                            <div class="form-group">
+
+                                <label for="city">
+                                    City
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-city"></i>
+
+                                    <input
+                                        type="text"
+                                        id="city"
+                                        name="city"
+                                        placeholder="Enter city">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- State -->
+
+                            <div class="form-group">
+
+                                <label for="state">
+                                    State
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-map"></i>
+
+                                    <input
+                                        type="text"
+                                        id="state"
+                                        name="state"
+                                        placeholder="Enter state">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Pincode -->
+
+                            <div class="form-group">
+
+                                <label for="pincode">
+                                    Pincode
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fas fa-location-dot"></i>
+
+                                    <input
+                                        type="text"
+                                        id="pincode"
+                                        name="pincode"
+                                        maxlength="6"
+                                        placeholder="Enter pincode">
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fas fa-save"></i>
+
+                                Save Address
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- =============================================
+                     PASSWORD
+                ============================================== -->
+
+                <section class="profile-card">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Change Password
+                            </h2>
+
+                            <p>
+                                Keep your account secure with a strong password.
+                            </p>
+
+                        </div>
+
+                        <i class="fas fa-lock"></i>
+
+                    </div>
+
+
+                    <form id="passwordForm">
+
+
+                        <!-- Current Password -->
+
+                        <div class="form-group full-width">
+
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <div class="input-wrapper password-wrapper">
+
+                                <i class="fas fa-lock"></i>
+
+                                <input
+                                    type="password"
+                                    id="currentPassword"
+                                    placeholder="Enter current password">
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('currentPassword', this)">
+
+                                    <i class="fas fa-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <!-- New Password -->
+
+                            <div class="form-group">
+
+                                <label for="newPassword">
+                                    New Password
+                                </label>
+
+                                <div class="input-wrapper password-wrapper">
+
+                                    <i class="fas fa-key"></i>
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        placeholder="Enter new password">
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        onclick="togglePassword('newPassword', this)">
+
+                                        <i class="fas fa-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Confirm Password -->
+
+                            <div class="form-group">
+
+                                <label for="confirmPassword">
+                                    Confirm Password
+                                </label>
+
+                                <div class="input-wrapper password-wrapper">
+
+                                    <i class="fas fa-key"></i>
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        placeholder="Confirm new password">
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        onclick="togglePassword('confirmPassword', this)">
+
+                                        <i class="fas fa-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="password-note">
+
+                            <i class="fas fa-shield-alt"></i>
+
+                            <span>
+                                Use at least 8 characters with a combination
+                                of letters, numbers and special characters.
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fas fa-lock"></i>
+
+                                Update Password
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT COLUMN
+            ================================================== -->
+
+            <div class="profile-sidebar">
+
+
+                <!-- =============================================
+                     ACCOUNT OVERVIEW
+                ============================================== -->
+
+                <section class="side-card">
+
+
+                    <div class="side-card-title">
+
+                        <i class="fas fa-chart-pie"></i>
+
+                        <h3>
+                            Account Overview
+                        </h3>
+
+                    </div>
+
+
+                    <div class="account-stat">
+
+                        <div class="stat-icon orders">
+                            <i class="fas fa-box"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="orderCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Total Orders
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-stat">
+
+                        <div class="stat-icon wishlist">
+                            <i class="fas fa-heart"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="wishlistCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Wishlist Items
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-stat">
+
+                        <div class="stat-icon cart">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="cartCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Cart Items
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =============================================
+                     QUICK LINKS
+                ============================================== -->
+
+                <section class="side-card">
+
+
+                    <div class="side-card-title">
+
+                        <i class="fas fa-bolt"></i>
+
+                        <h3>
+                            Quick Links
+                        </h3>
+
+                    </div>
+
+
+                    <a href="products.html"
+                       class="quick-link">
+
+                        <span>
+
+                            <i class="fas fa-store"></i>
+
+                            Browse Products
+
+                        </span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="myorders.html"
+                       class="quick-link">
+
+                        <span>
+
+                            <i class="fas fa-box"></i>
+
+                            My Orders
+
+                        </span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="wishlist.html"
+                       class="quick-link">
+
+                        <span>
+
+                            <i class="fas fa-heart"></i>
+
+                            My Wishlist
+
+                        </span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="cart.html"
+                       class="quick-link">
+
+                        <span>
+
+                            <i class="fas fa-shopping-cart"></i>
+
+                            My Cart
+
+                        </span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </a>
+
+
+                </section>
+
+
+
+                <!-- =============================================
+                     ACCOUNT SECURITY
+                ============================================== -->
+
+                <section class="side-card security-card">
+
+
+                    <div class="security-icon">
+
+                        <i class="fas fa-shield-alt"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Your Account is Secure
+                    </h3>
+
+
+                    <p>
+                        Keep your password private and
+                        never share your login information.
+                    </p>
+
+
+                    <div class="security-status">
+
+                        <i class="fas fa-check-circle"></i>
+
+                        Security Active
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =============================================
+                     HELP
+                ============================================== -->
+
+                <section class="side-card help-card">
+
+
+                    <div class="help-icon">
+
+                        <i class="fas fa-headset"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Need Help?
+                    </h3>
+
+
+                    <p>
+                        Contact our support team if you
+                        need assistance with your account.
+                    </p>
+
+
+                    <button
+                        class="support-btn"
+                        onclick="contactSupport()">
+
+                        <i class="fas fa-headset"></i>
+
+                        Contact Support
+
+                    </button>
+
+
+                </section>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 Krishi Market.
+                Connecting Farmers Directly With Consumers.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   LOAD DATA
+===================================================== */
+
+let cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+
+let wishlist =
+    JSON.parse(
+        localStorage.getItem("wishlist")
+    ) || [];
+
+
+let orders =
+    JSON.parse(
+        localStorage.getItem("orders")
+    ) || [];
+
+
+/* =====================================================
+   UPDATE COUNTS
+===================================================== */
+
+function updateCounts() {
+
+
+    let cartItems = 0;
+
+
+    cart.forEach(
+        function(item) {
+
+            cartItems +=
+                Number(item.quantity) || 1;
+
+        }
+    );
+
+
+    const cartBadge =
+        document.getElementById(
+            "cartBadge"
+        );
+
+
+    const headerCartCount =
+        document.getElementById(
+            "headerCartCount"
+        );
+
+
+    const cartCount =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    const wishlistBadge =
+        document.getElementById(
+            "wishlistBadge"
+        );
+
+
+    const wishlistCount =
+        document.getElementById(
+            "wishlistCount"
+        );
+
+
+    const orderCount =
+        document.getElementById(
+            "orderCount"
+        );
+
+
+    if (cartBadge) {
+
+        cartBadge.textContent =
+            cartItems;
+
+    }
+
+
+    if (headerCartCount) {
+
+        headerCartCount.textContent =
+            cartItems;
+
+    }
+
+
+    if (cartCount) {
+
+        cartCount.textContent =
+            cartItems;
+
+    }
+
+
+    if (wishlistBadge) {
+
+        wishlistBadge.textContent =
+            wishlist.length;
+
+    }
+
+
+    if (wishlistCount) {
+
+        wishlistCount.textContent =
+            wishlist.length;
+
+    }
+
+
+    if (orderCount) {
+
+        orderCount.textContent =
+            orders.length;
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD PROFILE
+===================================================== */
+
+function loadProfile() {
+
+
+    const profile =
+        JSON.parse(
+            localStorage.getItem(
+                "customerProfile"
+            )
+        );
+
+
+    if (!profile) {
+
+        updateCounts();
+
+        return;
+
+    }
+
+
+    if (profile.firstName) {
+
+        document.getElementById(
+            "firstName"
+        ).value =
+            profile.firstName;
+
+    }
+
+
+    if (profile.lastName) {
+
+        document.getElementById(
+            "lastName"
+        ).value =
+            profile.lastName;
+
+    }
+
+
+    if (profile.email) {
+
+        document.getElementById(
+            "email"
+        ).value =
+            profile.email;
+
+    }
+
+
+    if (profile.phone) {
+
+        document.getElementById(
+            "phone"
+        ).value =
+            profile.phone;
+
+    }
+
+
+    if (profile.dob) {
+
+        document.getElementById(
+            "dob"
+        ).value =
+            profile.dob;
+
+    }
+
+
+    if (profile.gender) {
+
+        document.getElementById(
+            "gender"
+        ).value =
+            profile.gender;
+
+    }
+
+
+    if (profile.address) {
+
+        document.getElementById(
+            "address"
+        ).value =
+            profile.address;
+
+    }
+
+
+    if (profile.city) {
+
+        document.getElementById(
+            "city"
+        ).value =
+            profile.city;
+
+    }
+
+
+    if (profile.state) {
+
+        document.getElementById(
+            "state"
+        ).value =
+            profile.state;
+
+    }
+
+
+    if (profile.pincode) {
+
+        document.getElementById(
+            "pincode"
+        ).value =
+            profile.pincode;
+
+    }
+
+
+    updateProfileHeader();
+
+}
+
+
+/* =====================================================
+   UPDATE PROFILE HEADER
+===================================================== */
+
+function updateProfileHeader() {
+
+
+    const firstName =
+        document.getElementById(
+            "firstName"
+        ).value.trim();
+
+
+    const lastName =
+        document.getElementById(
+            "lastName"
+        ).value.trim();
+
+
+    const email =
+        document.getElementById(
+            "email"
+        ).value.trim();
+
+
+    const fullName =
+        (
+            firstName +
+            " " +
+            lastName
+        ).trim();
+
+
+    const profileName =
+        document.getElementById(
+            "profileName"
+        );
+
+
+    const headerUserName =
+        document.getElementById(
+            "headerUserName"
+        );
+
+
+    const profileEmail =
+        document.getElementById(
+            "profileEmail"
+        );
+
+
+    if (fullName) {
+
+        profileName.textContent =
+            fullName;
+
+        headerUserName.textContent =
+            firstName || fullName;
+
+    }
+
+
+    if (email) {
+
+        profileEmail.textContent =
+            email;
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE PERSONAL INFORMATION
+===================================================== */
+
+document
+    .getElementById("profileForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const profile =
+                JSON.parse(
+                    localStorage.getItem(
+                        "customerProfile"
+                    )
+                ) || {};
+
+
+            profile.firstName =
+                document
+                .getElementById("firstName")
+                .value.trim();
+
+
+            profile.lastName =
+                document
+                .getElementById("lastName")
+                .value.trim();
+
+
+            profile.email =
+                document
+                .getElementById("email")
+                .value.trim();
+
+
+            profile.phone =
+                document
+                .getElementById("phone")
+                .value.trim();
+
+
+            profile.dob =
+                document
+                .getElementById("dob")
+                .value;
+
+
+            profile.gender =
+                document
+                .getElementById("gender")
+                .value;
+
+
+            localStorage.setItem(
+                "customerProfile",
+                JSON.stringify(profile)
+            );
+
+
+            updateProfileHeader();
+
+
+            showNotification(
+                "Profile updated successfully!"
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   SAVE ADDRESS
+===================================================== */
+
+document
+    .getElementById("addressForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const profile =
+                JSON.parse(
+                    localStorage.getItem(
+                        "customerProfile"
+                    )
+                ) || {};
+
+
+            profile.address =
+                document
+                .getElementById("address")
+                .value.trim();
+
+
+            profile.city =
+                document
+                .getElementById("city")
+                .value.trim();
+
+
+            profile.state =
+                document
+                .getElementById("state")
+                .value.trim();
+
+
+            profile.pincode =
+                document
+                .getElementById("pincode")
+                .value.trim();
+
+
+            localStorage.setItem(
+                "customerProfile",
+                JSON.stringify(profile)
+            );
+
+
+            showNotification(
+                "Delivery address saved!"
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   CHANGE PASSWORD
+===================================================== */
+
+document
+    .getElementById("passwordForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const currentPassword =
+                document
+                .getElementById(
+                    "currentPassword"
+                )
+                .value;
+
+
+            const newPassword =
+                document
+                .getElementById(
+                    "newPassword"
+                )
+                .value;
+
+
+            const confirmPassword =
+                document
+                .getElementById(
+                    "confirmPassword"
+                )
+                .value;
+
+
+            if (!currentPassword) {
+
+                showNotification(
+                    "Enter your current password."
+                );
+
+                return;
+
+            }
+
+
+            if (newPassword.length < 8) {
+
+                showNotification(
+                    "New password must contain at least 8 characters."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                newPassword !==
+                confirmPassword
+            ) {
+
+                showNotification(
+                    "New passwords do not match."
+                );
+
+                return;
+
+            }
+
+
+            /*
+              This demo stores only a password-change
+              flag locally.
+
+              For your real Node.js + MongoDB project,
+              password changes should be handled by
+              your backend using bcrypt.
+            */
+
+            localStorage.setItem(
+                "passwordUpdated",
+                "true"
+            );
+
+
+            document
+                .getElementById(
+                    "passwordForm"
+                )
+                .reset();
+
+
+            showNotification(
+                "Password updated successfully!"
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   RESET PROFILE FORM
+===================================================== */
+
+function resetProfileForm() {
+
+    loadProfile();
+
+}
+
+
+/* =====================================================
+   TOGGLE PASSWORD
+===================================================== */
+
+function togglePassword(
+    inputId,
+    button
+) {
+
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+
+    const icon =
+        button.querySelector(
+            "i"
+        );
+
+
+    if (
+        input.type ===
+        "password"
+    ) {
+
+        input.type =
+            "text";
+
+        icon.classList.remove(
+            "fa-eye"
+        );
+
+        icon.classList.add(
+            "fa-eye-slash"
+        );
+
+    }
+    else {
+
+        input.type =
+            "password";
+
+        icon.classList.remove(
+            "fa-eye-slash"
+        );
+
+        icon.classList.add(
+            "fa-eye"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CHANGE PROFILE PHOTO
+===================================================== */
+
+function changeProfilePhoto() {
+
+
+    const input =
+        document.createElement(
+            "input"
+        );
+
+
+    input.type =
+        "file";
+
+
+    input.accept =
+        "image/*";
+
+
+    input.onchange =
+        function(event) {
+
+
+            const file =
+                event.target.files[0];
+
+
+            if (!file) {
+
+                return;
+
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(e) {
+
+
+                    const avatar =
+                        document.getElementById(
+                            "profileAvatar"
+                        );
+
+
+                    avatar.innerHTML =
+                        `<img src="${e.target.result}"
+                              alt="Profile Photo">`;
+
+
+                    localStorage.setItem(
+                        "profilePhoto",
+                        e.target.result
+                    );
+
+
+                    showNotification(
+                        "Profile photo updated!"
+                    );
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        };
+
+
+    input.click();
+
+}
+
+
+/* =====================================================
+   LOAD PROFILE PHOTO
+===================================================== */
+
+function loadProfilePhoto() {
+
+
+    const photo =
+        localStorage.getItem(
+            "profilePhoto"
+        );
+
+
+    if (!photo) {
+
+        return;
+
+    }
+
+
+    const avatar =
+        document.getElementById(
+            "profileAvatar"
+        );
+
+
+    avatar.innerHTML =
+        `<img src="${photo}"
+              alt="Profile Photo">`;
+
+}
+
+
+/* =====================================================
+   CONTACT SUPPORT
+===================================================== */
+
+function contactSupport() {
+
+
+    showNotification(
+        "Support team will be available soon."
+    );
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+function showNotification(
+    message
+) {
+
+
+    const oldNotification =
+        document.querySelector(
+            ".notification"
+        );
+
+
+    if (oldNotification) {
+
+        oldNotification.remove();
+
+    }
+
+
+    const notification =
+        document.createElement(
+            "div"
+        );
+
+
+    notification.className =
+        "notification";
+
+
+    notification.innerHTML = `
+
+        <i class="fas fa-check-circle"></i>
+
+        <span>
+            ${message}
+        </span>
+
+    `;
+
+
+    document.body.appendChild(
+        notification
+    );
+
+
+    setTimeout(
+        function() {
+
+            notification.classList.add(
+                "show"
+            );
+
+        },
+        50
+    );
+
+
+    setTimeout(
+        function() {
+
+            notification.classList.remove(
+                "show"
+            );
+
+
+            setTimeout(
+                function() {
+
+                    notification.remove();
+
+                },
+                300
+            );
+
+        },
+        2500
+    );
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+loadProfile();
+
+loadProfilePhoto();
+
+updateCounts();
+
+
+</script>
+
+
+</body>
+
+</html>

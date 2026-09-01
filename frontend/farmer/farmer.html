@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | Krishi Market</title>
+
+    <link rel="stylesheet" href="farmer.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            🌱
+
+            <h2>Krishi Market</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <a href="#">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="add-product.html">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Product
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    <i class="fas fa-box-open"></i>
+                    My Products
+                </a>
+            </li>
+
+            <li>
+                <a href="inventory.html">
+                    <i class="fas fa-warehouse"></i>
+                    Inventory
+                </a>
+            </li>
+
+            <li>
+                <a href="orders.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="#" id="logoutBtn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Farmer Dashboard</h1>
+
+                <p>Welcome back to Krishi Market</p>
+
+            </div>
+
+            <div class="profile">
+
+                <img src="https://ui-avatars.com/api/?name=Farmer&background=2e7d32&color=fff">
+
+                <span id="farmerName">Farmer</span>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Cards -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fas fa-box"></i>
+
+                <h2 id="productCount">0</h2>
+
+                <p>Total Products</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-shopping-basket"></i>
+
+                <h2 id="orderCount">0</h2>
+
+                <p>Total Orders</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-indian-rupee-sign"></i>
+
+                <h2 id="revenue">₹0</h2>
+
+                <p>Total Revenue</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-users"></i>
+
+                <h2 id="customerCount">0</h2>
+
+                <p>Customers</p>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+
+        <section class="quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-grid">
+
+                <a href="add-product.html" class="action-card">
+
+                    <i class="fas fa-plus"></i>
+
+                    <span>Add Product</span>
+
+                </a>
+
+                <a href="products.html" class="action-card">
+
+                    <i class="fas fa-seedling"></i>
+
+                    <span>Manage Products</span>
+
+                </a>
+
+                <a href="orders.html" class="action-card">
+
+                    <i class="fas fa-truck"></i>
+
+                    <span>View Orders</span>
+
+                </a>
+
+                <a href="profile.html" class="action-card">
+
+                    <i class="fas fa-user-edit"></i>
+
+                    <span>Edit Profile</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Orders -->
+
+        <section class="table-section">
+
+            <h2>Recent Orders</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order ID</th>
+
+                        <th>Customer</th>
+
+                        <th>Product</th>
+
+                        <th>Amount</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="recentOrders">
+
+                    <tr>
+
+                        <td>#1001</td>
+
+                        <td>Rahul</td>
+
+                        <td>Organic Tomatoes</td>
+
+                        <td>₹250</td>
+
+                        <td>
+                            <span class="status delivered">
+                                Delivered
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#1002</td>
+
+                        <td>Priya</td>
+
+                        <td>Fresh Mangoes</td>
+
+                        <td>₹600</td>
+
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Product Overview -->
+
+        <section class="products">
+
+            <h2>Popular Products</h2>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400">
+
+                    <h3>Organic Tomatoes</h3>
+
+                    <p>₹50 / kg</p>
+
+                </div>
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=400">
+
+                    <h3>Fresh Apples</h3>
+
+                    <p>₹120 / kg</p>
+
+                </div>
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1574226516831-e1dff420e37f?w=400">
+
+                    <h3>Green Vegetables</h3>
+
+                    <p>₹40 / kg</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="farmer.js"></script>
+
+</body>
+
+</html>

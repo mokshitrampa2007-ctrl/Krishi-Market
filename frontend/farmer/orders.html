@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Orders | Krishi Market</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="orders.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ===========================
+         SIDEBAR
+    ============================ -->
+
+    <aside class="sidebar">
+
+        <div class="brand-section">
+
+            <div class="brand-logo">
+                🌱
+            </div>
+
+            <h2>Krishi Market</h2>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="farmer.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="add-products.html" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Product</span>
+            </a>
+
+            <a href="my-products.html" class="nav-item">
+                <i class="fas fa-box"></i>
+                <span>My Products</span>
+            </a>
+
+            <a href="inventory.html" class="nav-item">
+                <i class="fas fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="orders.html" class="nav-item active">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="logout.html" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- ===========================
+         MAIN CONTENT
+    ============================ -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="page-header">
+
+            <div>
+
+                <h1>Orders Management</h1>
+
+                <p>
+                    Manage all customer orders from one place.
+                </p>
+
+            </div>
+
+            <div class="header-profile">
+
+                <div class="profile-image">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+
+                <div>
+
+                    <h3>Farmer</h3>
+
+                    <span>Seller Account</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ===========================
+             ORDER STATISTICS
+        ============================ -->
+
+        <section class="order-stats">
+
+            <div class="stat-card">
+
+                <div class="icon blue">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+
+                <div>
+
+                    <h2>152</h2>
+
+                    <p>Total Orders</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+                <div>
+
+                    <h2>21</h2>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="icon purple">
+                    <i class="fas fa-truck"></i>
+                </div>
+
+                <div>
+
+                    <h2>38</h2>
+
+                    <p>Shipped</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+
+                <div>
+
+                    <h2>86</h2>
+
+                    <p>Delivered</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="icon red">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+
+                <div>
+
+                    <h2>7</h2>
+
+                    <p>Cancelled</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             SEARCH & FILTER
+        ============================ -->
+
+        <section class="toolbar">
+
+            <div class="search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input type="text"
+                       placeholder="Search by customer, product or Order ID">
+
+            </div>
+
+            <select>
+
+                <option>All Orders</option>
+
+                <option>Pending</option>
+
+                <option>Accepted</option>
+
+                <option>Shipped</option>
+
+                <option>Delivered</option>
+
+                <option>Cancelled</option>
+
+            </select>
+
+            <input type="date">
+
+        </section>
+
+        <!-- ===========================
+             ORDERS TABLE
+        ============================ -->
+
+        <section class="orders-table">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order ID</th>
+
+                        <th>Customer</th>
+
+                        <th>Product</th>
+
+                        <th>Quantity</th>
+
+                        <th>Amount</th>
+
+                        <th>Payment</th>
+
+                        <th>Status</th>
+
+                        <th>Date</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- ORDER 1 -->
+
+                    <tr>
+
+                        <td>#KM1021</td>
+
+                        <td>Rahul Sharma</td>
+
+                        <td>Organic Tomatoes</td>
+
+                        <td>5 kg</td>
+
+                        <td>₹250</td>
+
+                        <td>
+                            <span class="paid">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="pending">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>04 Aug 2026</td>
+
+                        <td>
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="accept-btn">
+                                Accept
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- ORDER 2 -->
+
+                    <tr>
+
+                        <td>#KM1022</td>
+
+                        <td>Priya Singh</td>
+
+                        <td>Fresh Mangoes</td>
+
+                        <td>10 kg</td>
+
+                        <td>₹1200</td>
+
+                        <td>
+                            <span class="paid">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="shipped">
+                                Shipped
+                            </span>
+                        </td>
+
+                        <td>03 Aug 2026</td>
+
+                        <td>
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="ship-btn">
+                                Deliver
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- Continue in Part 2 -->
+                                         <!-- ORDER 3 -->
+
+                    <tr>
+
+                        <td>#KM1023</td>
+
+                        <td>Amit Kumar</td>
+
+                        <td>Organic Carrots</td>
+
+                        <td>8 kg</td>
+
+                        <td>₹480</td>
+
+                        <td>
+                            <span class="paid">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="delivered">
+                                Delivered
+                            </span>
+                        </td>
+
+                        <td>02 Aug 2026</td>
+
+                        <td>
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="completed-btn">
+                                Completed
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- ORDER 4 -->
+
+                    <tr>
+
+                        <td>#KM1024</td>
+
+                        <td>Neha Verma</td>
+
+                        <td>Basmati Rice</td>
+
+                        <td>20 kg</td>
+
+                        <td>₹1800</td>
+
+                        <td>
+                            <span class="paid">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="pending">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>02 Aug 2026</td>
+
+                        <td>
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="accept-btn">
+                                Accept
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- ORDER 5 -->
+
+                    <tr>
+
+                        <td>#KM1025</td>
+
+                        <td>Arjun Reddy</td>
+
+                        <td>Fresh Bananas</td>
+
+                        <td>15 kg</td>
+
+                        <td>₹675</td>
+
+                        <td>
+                            <span class="cod">
+                                Cash
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="cancelled">
+                                Cancelled
+                            </span>
+                        </td>
+
+                        <td>01 Aug 2026</td>
+
+                        <td>
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="cancel-btn">
+                                Cancelled
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+const searchBox =
+document.querySelector(".search-box input");
+
+const rows =
+document.querySelectorAll("tbody tr");
+
+searchBox.addEventListener("keyup", function () {
+
+    let value =
+    this.value.toLowerCase();
+
+    rows.forEach(function(row){
+
+        let text =
+        row.innerText.toLowerCase();
+
+        if(text.includes(value)){
+
+            row.style.display="";
+
+        }
+
+        else{
+
+            row.style.display="none";
+
+        }
+
+    });
+
+});
+
+
+const viewButtons =
+document.querySelectorAll(".view-btn");
+
+viewButtons.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        alert("Order Details Page Coming Soon!");
+
+    });
+
+});
+
+
+const acceptButtons =
+document.querySelectorAll(".accept-btn");
+
+acceptButtons.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        button.innerHTML="Accepted";
+
+        button.style.background="#27ae60";
+
+        button.style.color="white";
+
+    });
+
+});
+
+
+const shipButtons =
+document.querySelectorAll(".ship-btn");
+
+shipButtons.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        button.innerHTML="Delivered";
+
+        button.style.background="#2ecc71";
+
+        button.style.color="white";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

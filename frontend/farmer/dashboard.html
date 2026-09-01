@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Farmer Dashboard | Krishi Market
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<nav class="navbar">
+
+
+    <div class="navbar-brand">
+
+        <span>
+            🌾
+        </span>
+
+        Krishi Market
+
+    </div>
+
+
+    <div class="navbar-user">
+
+        <div class="user-avatar">
+            F
+        </div>
+
+        <button
+            class="btn-logout"
+            id="logoutButton"
+        >
+            Logout
+        </button>
+
+    </div>
+
+
+</nav>
+
+
+<main class="dashboard-container">
+
+
+    <section class="dashboard-hero">
+
+        <h1>
+            Welcome, Farmer 🌱
+        </h1>
+
+        <p>
+            Manage your products,
+            orders and grow your
+            agricultural business.
+        </p>
+
+    </section>
+
+
+    <section class="dashboard-grid">
+
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                ➕
+            </div>
+
+            <h3>
+                Add Products
+            </h3>
+
+            <p>
+                Add your fresh agricultural
+                products and make them
+                available to customers.
+            </p>
+
+            <button>
+                Add Product
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                📦
+            </div>
+
+            <h3>
+                Manage Orders
+            </h3>
+
+            <p>
+                View and manage customer
+                orders for your products.
+            </p>
+
+            <button>
+                View Orders
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                📊
+            </div>
+
+            <h3>
+                Sales Overview
+            </h3>
+
+            <p>
+                Track your sales,
+                earnings and product
+                performance.
+            </p>
+
+            <button>
+                View Sales
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<script>
+
+const user =
+    JSON.parse(
+        localStorage.getItem("user")
+    );
+
+
+if (!user) {
+
+    window.location.href =
+        "../login.html";
+
+}
+
+
+document
+    .getElementById("logoutButton")
+    .addEventListener(
+        "click",
+        function() {
+
+            localStorage.removeItem(
+                "token"
+            );
+
+            localStorage.removeItem(
+                "user"
+            );
+
+            window.location.href =
+                "../login.html";
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
